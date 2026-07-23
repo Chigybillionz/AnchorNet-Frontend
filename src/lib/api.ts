@@ -10,6 +10,10 @@ import { Pool, Quote, QuoteRequest, ApiErrorBody } from "./types";
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
+export function isAbortError(err: unknown): boolean {
+  return err instanceof DOMException && err.name === "AbortError";
+}
+
 // ── Shared query-string builder ─────────────────────────────────────────────
 
 /**

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import {
   fetchSettlements,
+  exportSettlementsCsv,
   fetchSettlement,
   openSettlement,
   executeSettlement,
@@ -100,7 +101,6 @@ describe("settlementsApi", () => {
       });
       vi.stubGlobal("fetch", fn);
 
-      const { exportSettlementsCsv } = await import("./settlementsApi");
       const result = await exportSettlementsCsv({ anchor: "b", page: 1, pageSize: 50 });
       
       expect(result).toBe("id,anchor\n1,a");
